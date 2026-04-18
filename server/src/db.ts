@@ -18,17 +18,17 @@ async function initializeDatabase() {
     `);
 }
 
-async function getLinks(): Promise<any[]> {
+async function getLinks(): Promise<Link[]> {
     const result = await pool.query('SELECT * FROM links ORDER BY id ASC');
     return result.rows;
 }
 
-async function getLinkById(id: number): Promise<any> {
+async function getLinkById(id: number): Promise<Link | undefined> {
     const result = await pool.query('SELECT * FROM links WHERE id = $1', [id]);
     return result.rows[0];
 }
 
-async function createLink(name: string, url: string): Promise<any> {
+async function createLink(name: string, url: string): Promise<Link> {
     const result = await pool.query('INSERT INTO links (name, url) VALUES ($1, $2) RETURNING *', [name, url]);
     return result.rows[0];
 }
